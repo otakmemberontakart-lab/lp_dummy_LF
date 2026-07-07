@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LymphaFlow — Kaki Ramping Lagi dalam 28 Hari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-primary:#2F5D50;
+    --color-secondary:#6B7F6B;
+    --color-accent:#C08A45;
+    --color-bg-light:#FAF8F3;
+    --color-bg-section:#F0EDE4;
+    --color-text-dark:#1E2B24;
+    --color-text-muted:#5C6B62;
+    --color-white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--color-bg-light);
+    color:var(--color-text-dark);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2{font-family:'Playfair Display',serif;font-weight:800;line-height:1.15;}
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+
+  .section{padding:56px 20px;position:relative;overflow:hidden;}
+  .section-alt{background:var(--color-bg-section);}
+  .container{max-width:1200px;margin:0 auto;position:relative;z-index:2;}
+
+  .eyebrow{
+    font-family:'Roboto Mono',monospace;
+    font-weight:700;
+    font-size:13.5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--color-accent);
+    margin-bottom:12px;
+    display:block;
+  }
+
+  .fade-up{opacity:0;transform:translateY(20px);transition:opacity .6s ease-out, transform .6s ease-out;}
+  .fade-up.visible{opacity:1;transform:translateY(0);}
+
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;z-index:1;pointer-events:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--color-bg-light);padding:36px 20px 44px;}
+  .hero-headline{
+    font-size:clamp(19px, 4.7vw, 24px);
+    line-height:1.2;
+    letter-spacing:-0.2px;
+    color:var(--color-primary);
+    text-align:center;
+    margin-bottom:18px;
+  }
+  .hero-headline .accent{color:var(--color-accent);}
+  .hero-image-wrap{
+    position:relative;width:100%;max-width:400px;margin:0 auto;
+    aspect-ratio:4/5;border-radius:18px;overflow:hidden;
+  }
+  .hero-image-wrap img{width:100%;height:100%;object-fit:cover;}
+  .hero-gradient-top, .hero-gradient-bottom{position:absolute;left:0;right:0;pointer-events:none;}
+  .hero-gradient-top{top:0;height:16%;background:linear-gradient(to bottom, var(--color-bg-light), transparent);}
+  .hero-gradient-bottom{bottom:0;height:22%;background:linear-gradient(to top, var(--color-bg-light), transparent);}
+  .hero-sub{text-align:center;font-size:16.5px;color:var(--color-text-muted);max-width:420px;margin:22px auto 26px;}
+  .hero-cta-wrap{display:flex;justify-content:center;}
+
+  .cta-btn{
+    display:inline-block;background:var(--color-primary);color:var(--color-white);
+    font-weight:700;font-size:16.5px;padding:16px 28px;border-radius:10px;border:none;
+    cursor:pointer;text-align:center;transition:transform .2s ease, box-shadow .2s ease;
+    box-shadow:0 6px 20px rgba(47,93,80,0.25);
+  }
+  .cta-btn:active{transform:scale(0.97);}
+  .cta-btn.full{width:100%;}
+
+  /* ---------- SPLIT SECTIONS (Problem / Reveal) ---------- */
+  .split-section{display:flex;flex-direction:column;gap:26px;}
+  .split-img{width:100%;border-radius:16px;overflow:hidden;aspect-ratio:4/5;max-width:400px;margin:0 auto;}
+  .split-img img{width:100%;height:100%;object-fit:cover;}
+  .split-text h2{font-size:24px;color:var(--color-primary);margin-bottom:16px;}
+  .split-text p{margin-bottom:14px;font-size:16.5px;color:var(--color-text-dark);}
+  .split-text p b{color:var(--color-primary);}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how-title{font-size:24px;color:var(--color-primary);text-align:center;margin-bottom:34px;}
+  .how-steps{display:flex;flex-direction:column;gap:0;position:relative;}
+  .how-step{background:var(--color-white);border-radius:14px;padding:24px;border:1px solid rgba(47,93,80,0.12);position:relative;margin-bottom:20px;}
+  .how-step .num{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--color-accent);margin-bottom:8px;}
+  .how-step h3{font-size:18px;color:var(--color-primary);margin-bottom:6px;font-weight:700;}
+  .how-step p{font-size:15px;color:var(--color-text-muted);}
+
+  /* ---------- VALUE STACK ---------- */
+  .value-title{font-size:24px;color:var(--color-primary);text-align:center;margin-bottom:8px;}
+  .value-sub{text-align:center;color:var(--color-text-muted);font-size:14.5px;margin-bottom:28px;}
+  .value-mockup{max-width:340px;margin:0 auto 28px;border-radius:14px;overflow:hidden;}
+  .value-items{display:flex;flex-direction:column;margin-bottom:22px;}
+  .value-item{padding:16px 4px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed rgba(47,93,80,0.25);}
+  .value-item .vi-text b{color:var(--color-primary);display:block;font-size:16px;margin-bottom:3px;}
+  .value-item .vi-text span{font-size:14px;color:var(--color-text-muted);}
+  .value-item .vi-price{font-size:14.5px;color:var(--color-text-muted);white-space:nowrap;}
+  .value-total{text-align:center;margin:22px 0 8px;}
+  .value-total .old-price{text-decoration:line-through;color:var(--color-text-muted);font-size:16px;margin-right:8px;}
+  .value-total .new-price{font-size:32px;font-weight:900;font-family:'Playfair Display',serif;color:var(--color-accent);}
+  .value-cta-note{text-align:center;font-size:13.5px;color:var(--color-text-muted);margin-bottom:24px;}
+
+  /* ---------- SOCIAL PROOF ---------- */
+  .proof-title{font-size:24px;color:var(--color-primary);margin-bottom:24px;text-align:center;}
+  .proof-block{margin-bottom:20px;padding-left:14px;border-left:3px solid var(--color-accent);}
+  .proof-block p{font-size:16px;color:var(--color-text-dark);}
+
+  /* ---------- FOR WHO ---------- */
+  .forwho-wrap{display:flex;flex-direction:column;gap:26px;}
+  .forwho-col h3{font-size:18px;margin-bottom:14px;}
+  .forwho-col.yes h3{color:var(--color-primary);}
+  .forwho-col.no h3{color:#8B5A4A;}
+  .forwho-col ul{list-style:none;}
+  .forwho-col li{font-size:15px;padding:10px 0 10px 28px;position:relative;color:var(--color-text-dark);border-bottom:1px solid rgba(0,0,0,0.06);}
+  .forwho-col.yes li::before{content:"✓";position:absolute;left:0;color:var(--color-primary);font-weight:700;}
+  .forwho-col.no li::before{content:"✕";position:absolute;left:0;color:#8B5A4A;font-weight:700;}
+
+  /* ---------- RISK REVERSAL ---------- */
+  .risk-box{background:var(--color-bg-section);border-radius:14px;padding:24px;text-align:center;max-width:460px;margin:0 auto;}
+  .risk-box p{font-size:15px;color:var(--color-text-muted);margin-bottom:6px;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{background:var(--color-primary);color:var(--color-white);text-align:center;padding:60px 20px;position:relative;overflow:hidden;}
+  .final-cta h2{color:var(--color-white);font-size:27px;margin-bottom:16px;position:relative;z-index:2;}
+  .final-cta p{color:rgba(255,255,255,0.85);font-size:15.5px;margin-bottom:26px;max-width:440px;margin-left:auto;margin-right:auto;position:relative;z-index:2;}
+  .final-cta .cta-btn{background:var(--color-accent);box-shadow:0 6px 20px rgba(192,138,69,0.35);position:relative;z-index:2;}
+
+  /* ---------- STICKY CTA ---------- */
+  .sticky-cta{
+    position:fixed;bottom:0;left:0;right:0;background:var(--color-primary);padding:12px 16px;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    transform:translateY(100%);transition:transform .3s ease-out;z-index:999;
+    box-shadow:0 -6px 20px rgba(0,0,0,0.15);
+  }
+  .sticky-cta.show{transform:translateY(0);}
+  .sticky-cta .cta-btn{background:var(--color-accent);padding:14px 20px;font-size:14.5px;width:100%;box-shadow:none;}
+
+  /* ================= DESKTOP ================= */
+  @media (min-width:1024px){
+    .section{min-height:100vh;display:flex;align-items:center;padding:80px 64px;}
+    .container{width:100%;}
+
+    .hero{position:relative;padding:0;min-height:100vh;display:flex;align-items:center;overflow:hidden;}
+    /* penting: override position:relative dari .container generik supaya
+       hero-image-wrap absolute-nya nempel ke .hero (full viewport height),
+       bukan ke tinggi konten teks doang */
+    .hero .container{position:static;max-width:none;width:100%;padding:0 0 0 80px;}
+
+    .hero-headline{font-size:44px;line-height:1.18;letter-spacing:-0.3px;text-align:left;margin-bottom:24px;max-width:42vw;}
+    .hero-sub{text-align:left;margin:0 0 32px;max-width:38vw;font-size:17px;}
+    .hero-cta-wrap{justify-content:flex-start;position:relative;z-index:2;}
+    .hero-image-wrap{
+      position:absolute;top:0;right:0;bottom:0;width:46%;height:100%;
+      max-width:none;margin:0;border-radius:0;aspect-ratio:auto;
+    }
+    .hero-gradient-top,.hero-gradient-bottom{display:none;}
+    .blob-hero{width:420px;height:420px;background:var(--color-secondary);top:-100px;left:-100px;}
+
+    .split-section{flex-direction:row;align-items:center;gap:64px;}
+    .split-section.reverse{flex-direction:row-reverse;}
+    .split-img{flex:0 0 40%;max-width:none;}
+    .split-text{flex:1;}
+    .split-text h2{font-size:36px;}
+    .split-text p{font-size:18px;}
+
+    .how-title{font-size:36px;margin-bottom:56px;}
+    .how-steps{flex-direction:row;gap:0;}
+    .how-step{flex:1;margin-bottom:0;}
+    .how-step p{font-size:16px;}
+    .how-step:not(:last-child)::after{content:"";position:absolute;top:42px;right:-15px;width:30px;border-top:2px dashed var(--color-accent);}
+
+    .value-title{font-size:36px;}
+    .value-mockup{max-width:300px;}
+    .value-items{max-width:640px;margin-left:auto;margin-right:auto;}
+    .value-item .vi-text b{font-size:17px;}
+    .value-item .vi-text span{font-size:15px;}
+
+    .proof-title{font-size:36px;}
+    .proof-block p{font-size:17px;}
+
+    .forwho-wrap{flex-direction:row;gap:52px;}
+    .forwho-col{flex:1;}
+    .forwho-col li{font-size:16px;}
+
+    .final-cta h2{font-size:40px;}
+    .final-cta p{font-size:17px;}
+    .blob-final{width:500px;height:500px;background:var(--color-accent);bottom:-200px;right:-150px;opacity:.25;}
+
+    .sticky-cta{padding:16px 64px;}
+    .sticky-cta-inner{max-width:1200px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+    .sticky-cta .cta-btn{width:auto;font-size:16px;}
+    .sticky-label{color:var(--color-white);font-size:16px;font-weight:600;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero section" id="hero-section">
+  <div class="blob blob-hero"></div>
+  <div class="container">
+    <span class="eyebrow fade-up">28 Hari, 7 Menit Sehari</span>
+    <h1 class="hero-headline fade-up">
+      Kaki, Betis, dan Pergelangan Kaki Ramping Lagi dalam <span class="accent">28 Hari</span>, Tanpa Diet Ketat dan Tanpa Olahraga yang Diam-Diam Bikin Kakimu Makin Bengkak
+    </h1>
+    <div class="hero-image-wrap fade-up">
+      <div class="hero-gradient-top"></div>
+      <img src="https://drive.google.com/thumbnail?id=1SiqTTsqwWeFATtFmnQZyNgCZCvj0iNx0&sz=w1000" alt="Perempuan tenang merawat kakinya sendiri">
+      <div class="hero-gradient-bottom"></div>
+    </div>
+    <p class="hero-sub fade-up">Cukup 7 menit sehari, pakai tanganmu sendiri. Ritual kuno biksu Tiongkok buat buka sumbatan yang bikin kaki bengkak selama ini.</p>
+    <div class="hero-cta-wrap fade-up">
+      <a href="#value" class="cta-btn">Ya, Aku Mau Mulai Sekarang</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container split-section fade-up">
+    <div class="split-img">
+      <img src="https://drive.google.com/thumbnail?id=1YhcvSKNV4JrfWo39fcC2M1L6l3s5X7Ja&sz=w1000" alt="Perempuan lelah setelah olahraga, kaki masih terasa berat">
+    </div>
+    <div class="split-text">
+      <span class="eyebrow">Masalahnya</span>
+      <h2>Diet Ketatmu Diam-Diam Bikin Kaki Makin Bengkak</h2>
+      <p>Udah nahan lapar demi diet, udah maksain lari pagi, tapi kaki tetap berat pas bangun tidur. Kamu gak salah usaha. Diet ketat bikin tubuh nahan cairan lebih banyak, dan olahraga yang kamu kira ngerampingin kaki, sebenarnya bikin <b>fascia</b> di telapak kakimu makin kaku.</p>
+      <p>Makin lama dibiarin, makin susah dibalikin. Yang tadinya bengkak sementara, bisa jadi bentuk yang nempel permanen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split-section reverse fade-up">
+    <div class="split-img">
+      <img src="https://drive.google.com/thumbnail?id=1S5FJcMlIQfSrsEIbjzIusLQeHZHW_ihC&sz=w1000" alt="Tangan menekan titik di telapak kaki">
+    </div>
+    <div class="split-text">
+      <span class="eyebrow">Kenapa Bisa Gitu</span>
+      <h2>Bukan Kamu yang Gagal, Caranya yang Salah Arah</h2>
+      <p>Ada bagian kecil di telapak kaki namanya <b>fascia</b>. Kalau kaku, dia nyumbat aliran cairan sampai ke betis, pergelangan kaki, panggul, dan perut. Diet dan olahraga biasa gak pernah nyentuh bagian ini.</p>
+      <p>Biksu Tiongkok tetap gesit di usia 80 tahun bukan karena olahraga berat, tapi karena ngerawat titik ini 7 menit tiap hari. Ritual itu sekarang ada di panduan lengkap 28 hari yang bisa kamu ikutin dari rumah.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container fade-up">
+    <span class="eyebrow" style="text-align:center;">Caranya</span>
+    <h2 class="how-title">Cuma 3 Langkah Sederhana</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="num">1</div>
+        <h3>Tes Titik Sumbatmu</h3>
+        <p>Tes sentuh 2 menit buat tau di mana fasciamu paling kaku.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">2</div>
+        <h3>Ikuti Blueprint 28 Hari</h3>
+        <p>Rutinitas 7 menit sehari, lengkap penanda kemenangan tiap minggu.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">3</div>
+        <h3>Rasakan Sejak Minggu Pertama</h3>
+        <p>Kaki lebih ringan bisa kerasa jauh sebelum hari ke-28.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="value">
+  <div class="container fade-up">
+    <span class="eyebrow" style="text-align:center;">Yang Kamu Dapat</span>
+    <h2 class="value-title">Semua yang Kamu Butuhkan, Udah Disiapin Lengkap</h2>
+    <p class="value-sub">Ebook utama + 2 bonus, langsung bisa diakses setelah checkout</p>
+
+    <div class="value-mockup">
+      <img src="https://drive.google.com/thumbnail?id=111mOfpXia4v2blBkO0VMe0mlDs1a5Sww&sz=w1000" alt="Mockup ebook LymphaFlow beserta 2 bonus">
+    </div>
+
+    <div class="value-items">
+      <div class="value-item">
+        <div class="vi-text"><b>Ebook Utama: LymphaFlow</b><span>Blueprint 28 hari lengkap</span></div>
+        <div class="vi-price">Rp197.000</div>
+      </div>
+      <div class="value-item">
+        <div class="vi-text"><b>Bonus 1: Cepat & Lacak</b><span>Cheat sheet + tracker 28 hari</span></div>
+        <div class="vi-price">Rp97.000</div>
+      </div>
+      <div class="value-item">
+        <div class="vi-text"><b>Bonus 2: Target Relief</b><span>Rutinitas per titik masalah</span></div>
+        <div class="vi-price">Rp97.000</div>
+      </div>
+    </div>
+
+    <div class="value-total">
+      <span class="old-price">Rp391.000</span>
+      <span class="new-price">Rp127.000</span>
+    </div>
+    <p class="value-cta-note">Sekali bayar. Akses seumur hidup. Tanpa biaya bulanan.</p>
+    <div class="hero-cta-wrap" style="justify-content:center;">
+      <a href="#final-cta" class="cta-btn">Ya, Aku Mau Semua Panduan Ini</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container fade-up">
+    <span class="eyebrow" style="text-align:center;">Ceritanya</span>
+    <h2 class="proof-title">Ini yang Biasanya Dirasain Setelah Minggu Pertama</h2>
+    <div class="proof-block">
+      <p>Banyak yang awalnya skeptis karena udah cape dikecewain diet dan olahraga. Tapi begitu nyoba gerakan pertama, kaki yang tadinya berat langsung kerasa lebih ringan, bahkan sebelum program penuhnya mulai.</p>
+    </div>
+    <div class="proof-block">
+      <p>Minggu kedua biasanya jadi titik balik: perut yang sering kembung mulai plong, celana yang ketat di betis mulai longgar lagi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container fade-up">
+    <div class="forwho-wrap">
+      <div class="forwho-col yes">
+        <h3>Buat Kamu yang...</h3>
+        <ul>
+          <li>Udah coba diet dan olahraga tapi kaki tetap bengkak</li>
+          <li>Capek nutupin kaki tiap musim panas atau acara penting</li>
+          <li>Siap ngeluangin 7 menit sehari buat 28 hari</li>
+        </ul>
+      </div>
+      <div class="forwho-col no">
+        <h3>Bukan Buat Kamu yang...</h3>
+        <ul>
+          <li>Nyari solusi instan tanpa mau jalanin rutinitas</li>
+          <li>Nyaman aja sama kondisi sekarang</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" style="min-height:auto;padding:44px 20px;">
+  <div class="container fade-up">
+    <div class="risk-box">
+      <p><b>✓ Akses seumur hidup</b></p>
+      <p><b>✓ Sekali bayar, tanpa biaya bulanan</b></p>
+      <p><b>✓ Pembayaran aman</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="final-cta">
+  <div class="blob blob-final"></div>
+  <div class="fade-up">
+    <h2>Kaki Lebih Ringan Bisa Dimulai 7 Menit dari Sekarang</h2>
+    <p>Bukan soal genetik atau umur. Ini soal titik kecil di telapak kaki yang belum pernah disentuh dengan cara yang tepat.</p>
+    <a href="#value" class="cta-btn">Ya, Aku Mau Mulai, Rp127.000</a>
+  </div>
+</section>
+
+<div class="sticky-cta" id="sticky-cta">
+  <div class="sticky-cta-inner">
+    <span class="sticky-label" style="display:none;">LymphaFlow — Rp127.000</span>
+    <a href="#value" class="cta-btn">Ya, Aku Mau Mulai · Rp127.000</a>
+  </div>
+</div>
+
+<script>
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target);}
+    });
+  },{threshold:0.15});
+  fadeEls.forEach(el=>io.observe(el));
+
+  const heroSection = document.getElementById('hero-section');
+  const stickyCta = document.getElementById('sticky-cta');
+  const stickyLabel = stickyCta.querySelector('.sticky-label');
+
+  const heroObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting){stickyCta.classList.add('show');}
+      else{stickyCta.classList.remove('show');}
+    });
+  },{threshold:0});
+  heroObserver.observe(heroSection);
+
+  function updateStickyLabel(){
+    stickyLabel.style.display = window.innerWidth >= 1024 ? 'inline-block' : 'none';
+  }
+  updateStickyLabel();
+  window.addEventListener('resize', updateStickyLabel);
+</script>
+
+</body>
+</html>
